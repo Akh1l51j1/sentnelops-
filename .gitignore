@@ -1,0 +1,17 @@
+# Environment — contains secrets, NEVER commit
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Output artifacts (optional — comment out if you want to commit sample results)
+# outputs/results.json

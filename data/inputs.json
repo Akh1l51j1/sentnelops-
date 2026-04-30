@@ -1,0 +1,47 @@
+[
+  {
+    "resource_id": "i-1",
+    "cpu_avg": 2,
+    "cpu_p95": 5,
+    "memory_avg": 70,
+    "network_pct": 10,
+    "internet_facing": true,
+    "identity_attached": true
+  },
+  {
+    "resource_id": "i-2",
+    "cpu_avg": 85,
+    "cpu_p95": 98,
+    "memory_avg": 40,
+    "network_pct": 60,
+    "internet_facing": false,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-3",
+    "cpu_avg": 50,
+    "cpu_p95": 65,
+    "memory_avg": 55,
+    "network_pct": 30,
+    "internet_facing": false,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-4",
+    "cpu_avg": 20,
+    "cpu_p95": 85,
+    "memory_avg": 35,
+    "network_pct": 15,
+    "internet_facing": false,
+    "identity_attached": false
+  },
+  {
+    "resource_id": "i-5",
+    "cpu_avg": null,
+    "cpu_p95": 45,
+    "memory_avg": -5,
+    "network_pct": 200,
+    "internet_facing": true,
+    "identity_attached": true
+  }
+]

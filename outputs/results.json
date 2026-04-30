@@ -1,0 +1,52 @@
+[
+  {
+    "resource_id": "i-1",
+    "is_anomalous": false,
+    "anomaly_type": "none",
+    "reason": "High security risk due to 70% memory average usage and 0.64 waste score.",
+    "suggested_action": "Adjust instance type to t2.micro using AWS CLI command 'aws ec2 modify-instance-attribute'",
+    "confidence": 0.55,
+    "security_note": "HIGH RISK: Internet-facing resource with IAM credentials attached — credential theft via public exploit is a critical attack vector",
+    "data_quality_note": ""
+  },
+  {
+    "resource_id": "i-2",
+    "is_anomalous": true,
+    "anomaly_type": "cpu_bottleneck",
+    "reason": "CPU utilization is consistently high at 85% average and 98% 95th percentile.",
+    "suggested_action": "Scale up to c5.xlarge instance type using AWS Auto Scaling.",
+    "confidence": 0.3433,
+    "security_note": "",
+    "data_quality_note": ""
+  },
+  {
+    "resource_id": "i-3",
+    "is_anomalous": false,
+    "anomaly_type": "none",
+    "reason": "CPU usage is high at 50% average and 65% 95th percentile.",
+    "suggested_action": "Scale up to c5.xlarge instance type using AWS CLI.",
+    "confidence": 0.0,
+    "security_note": "",
+    "data_quality_note": ""
+  },
+  {
+    "resource_id": "i-4",
+    "is_anomalous": true,
+    "anomaly_type": "burst_pattern",
+    "reason": "CPU 95th percentile spiked to 85%, indicating a burst pattern anomaly.",
+    "suggested_action": "Scale up to c5.xlarge instance type to handle increased CPU demand.",
+    "confidence": 0.2167,
+    "security_note": "",
+    "data_quality_note": ""
+  },
+  {
+    "resource_id": "i-5",
+    "is_anomalous": false,
+    "anomaly_type": "none",
+    "reason": "High security risk due to 100.0% network utilization and attached IAM credentials.",
+    "suggested_action": "Use AWS CloudWatch to enable Network Utilization Alarm on t2.micro instance.",
+    "confidence": 0.0,
+    "security_note": "HIGH RISK: Internet-facing resource with IAM credentials attached — credential theft via public exploit is a critical attack vector",
+    "data_quality_note": "'cpu_avg' was missing — defaulted to 50.0%, 'memory_avg' was -5 (below minimum 0.0) — defaulted to 50.0%, 'network_pct' was 200 (above maximum 100.0) — clamped to 100.0%"
+  }
+]
