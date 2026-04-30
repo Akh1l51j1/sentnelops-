@@ -53,6 +53,38 @@ I tested this. LLMs are inconsistent at arithmetic. Give the same input twice an
 
 ---
 
+## The Build Decision: Rules vs. ML vs. LLMs
+
+If you're building an anomaly detection pipeline today, you have three options. Here's why none of them survive contact with reality on their own.
+
+### 1. The Rule-Based Trap
+*Fast, auditable, and utterly brittle.*
+
+Rules (`if cpu < 10%`) are great for binary decisions. We use them for security flags and confidence math. The problem? They don't scale to reality. A server at 8% CPU might be a wasteful zombie, or it might be a correctly-sized dev box running low traffic. Rules can flag the math, but they can't understand the context. Every new edge case demands a new rule until your codebase is an unmaintainable `if/else` nightmare.
+
+### 2. The ML Delusion (Isolation Forests)
+*The right answer, blocked by reality.*
+
+Training an Isolation Forest or an LSTM is the "correct" data science answer. It learns baselines automatically and eliminates brittle thresholds. But anomaly models need *data* — hundreds or thousands of labeled samples to learn what "normal" looks like. We have exactly 5 labeled test cases. Training any ML model on 5 samples doesn't yield an anomaly detector; it yields an overfit machine that memorizes the training set. 
+
+*(Note: The architecture is built to swap rules for ML later. Once we generate 10k synthetic logs, an Isolation Forest drops right into the `analyzer.py` module.)*
+
+### 3. The LLM Hazard
+*Brilliant reasoners, terrible calculators.*
+
+LLMs are the ultimate context engine. They can look at a server profile and say, *"This is an over-provisioned dev box, downgrade to t3.medium."* But they are fundamentally non-deterministic calculators. When tested, GPT-4 and Gemini returned *different confidence scores* for the exact same input metrics on back-to-back runs. You cannot build an auditable alert pipeline on a black box that occasionally forgets how to do math.
+
+### The Hybrid Reality
+
+We let each tool do what it actually does best:
+
+- **Rules (Python)** handle the math, data cleaning, and security flags. They are exact and deterministic. Zero ambiguity.
+- **LLMs (Llama 3 / Groq)** take the sanitized data and generate the human-readable *why* and *what to do about it*. 
+
+We get the mathematical rigor of code with the contextual reasoning of an AI — without the hallucinated numbers.
+
+---                
+
 ## How It Actually Works
 
 ```
