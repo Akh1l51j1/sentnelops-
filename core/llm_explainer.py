@@ -153,15 +153,15 @@ FEW-SHOT EXAMPLES of good output:
 }}
 {{
   "reason": "CPU avg 50% and memory 55% — both within the healthy 30-70% operating band.",
-  "suggested_action": "No action needed; set a CloudWatch alarm at 80% CPU as a precaution."
+  "suggested_action": "No action needed."
 }}
 
 RULES:
-- Max 25 words per field
+- Max 50 words per field
 - Reference the EXACT metric numbers above
-- If anomaly_type is "none", the resource IS healthy — do not invent problems
-- Be specific: name instance types, AWS services, or CLI commands
-- Do NOT use "optimize", "improve", "enhance", or "consider"
+- If anomaly_type is "none", suggested_action MUST be exactly "No action needed." — do NOT add alarms, monitoring, or any other advice
+- If anomaly_type is NOT "none", give one concrete fix a sysadmin can act on RIGHT NOW — name the exact instance type, CLI command, or AWS service
+- Do NOT use "optimize", "improve", "enhance", "consider", "monitor", or "set up alarms"
 - Do NOT contradict the Python analysis (e.g. don't say CPU is high if cpu_avg is low)
 
 Return ONLY this JSON (no markdown, no extra text):
